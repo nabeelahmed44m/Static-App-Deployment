@@ -1,0 +1,454 @@
+{
+  "/Users/dev/Documents/newwork/ReactProject/serverlessapp/serverless.yml": {
+    "versionFramework": "4.18.0",
+    "servicePath": "/Users/dev/Documents/newwork/ReactProject/serverlessapp/serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "reactapp",
+      "provider": {
+        "name": "aws",
+        "runtime": "nodejs18.x",
+        "region": "us-east-1",
+        "stage": "dev",
+        "versionFunctions": true,
+        "compiledCloudFormationTemplate": {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "The AWS CloudFormation template for this Serverless application",
+          "Resources": {
+            "Bucket": {
+              "Type": "AWS::S3::Bucket",
+              "Properties": {
+                "BucketName": "reactapp-developer-bucket-1234",
+                "PublicAccessBlockConfiguration": {
+                  "BlockPublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "IgnorePublicAcls": false,
+                  "RestrictPublicBuckets": false
+                },
+                "WebsiteConfiguration": {
+                  "IndexDocument": "index.html",
+                  "ErrorDocument": "index.html"
+                }
+              }
+            },
+            "s3BucketPolicy": {
+              "Type": "AWS::S3::BucketPolicy",
+              "Properties": {
+                "Bucket": {
+                  "Ref": "Bucket"
+                },
+                "PolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Principal": "*",
+                      "Action": [
+                        "s3:GetObject"
+                      ],
+                      "Resource": {
+                        "Fn::Sub": "arn:aws:s3:::reactapp-developer-bucket-1234/*"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "CloudFrontDistribution": {
+              "Type": "AWS::CloudFront::Distribution",
+              "Properties": {
+                "DistributionConfig": {
+                  "Origins": [
+                    {
+                      "Id": "S3Origin",
+                      "DomainName": "reactapp-developer-bucket-1234.s3-website-us-east-1.amazonaws.com",
+                      "CustomOriginConfig": {
+                        "HTTPPort": 80,
+                        "HTTPSPort": 443,
+                        "OriginProtocolPolicy": "http-only"
+                      }
+                    }
+                  ],
+                  "Enabled": true,
+                  "DefaultRootObject": "index.html",
+                  "CustomErrorResponses": [
+                    {
+                      "ErrorCode": 404,
+                      "ResponsePagePath": "/index.html",
+                      "ResponseCode": 200
+                    }
+                  ],
+                  "DefaultCacheBehavior": {
+                    "ForwardedValues": {
+                      "QueryString": false
+                    },
+                    "TargetOriginId": "S3Origin",
+                    "ViewerProtocolPolicy": "redirect-to-https",
+                    "AllowedMethods": [
+                      "GET",
+                      "HEAD",
+                      "OPTIONS",
+                      "PUT",
+                      "POST",
+                      "PATCH",
+                      "DELETE"
+                    ]
+                  },
+                  "ViewerCertificate": {
+                    "CloudFrontDefaultCertificate": true
+                  }
+                }
+              }
+            }
+          },
+          "Outputs": {
+            "ServerlessDeploymentBucketName": {
+              "Value": "serverless-framework-deployments-us-east-1-aa057a7c-011b",
+              "Export": {
+                "Name": "sls-reactapp-dev-ServerlessDeploymentBucketName"
+              }
+            }
+          }
+        }
+      },
+      "plugins": [
+        "serverless-s3-sync"
+      ],
+      "custom": {
+        "bucketName": "reactapp-developer-bucket-1234",
+        "s3Sync": [
+          {
+            "bucketName": "reactapp-developer-bucket-1234",
+            "localDir": "./dist"
+          }
+        ]
+      },
+      "resources": {
+        "Resources": {
+          "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+              "BucketName": "reactapp-developer-bucket-1234",
+              "PublicAccessBlockConfiguration": {
+                "BlockPublicAcls": false,
+                "BlockPublicPolicy": false,
+                "IgnorePublicAcls": false,
+                "RestrictPublicBuckets": false
+              },
+              "WebsiteConfiguration": {
+                "IndexDocument": "index.html",
+                "ErrorDocument": "index.html"
+              }
+            }
+          },
+          "s3BucketPolicy": {
+            "Type": "AWS::S3::BucketPolicy",
+            "Properties": {
+              "Bucket": {
+                "Ref": "Bucket"
+              },
+              "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": "*",
+                    "Action": [
+                      "s3:GetObject"
+                    ],
+                    "Resource": {
+                      "Fn::Sub": "arn:aws:s3:::reactapp-developer-bucket-1234/*"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "CloudFrontDistribution": {
+            "Type": "AWS::CloudFront::Distribution",
+            "Properties": {
+              "DistributionConfig": {
+                "Origins": [
+                  {
+                    "Id": "S3Origin",
+                    "DomainName": "reactapp-developer-bucket-1234.s3-website-us-east-1.amazonaws.com",
+                    "CustomOriginConfig": {
+                      "HTTPPort": 80,
+                      "HTTPSPort": 443,
+                      "OriginProtocolPolicy": "http-only"
+                    }
+                  }
+                ],
+                "Enabled": true,
+                "DefaultRootObject": "index.html",
+                "CustomErrorResponses": [
+                  {
+                    "ErrorCode": 404,
+                    "ResponsePagePath": "/index.html",
+                    "ResponseCode": 200
+                  }
+                ],
+                "DefaultCacheBehavior": {
+                  "ForwardedValues": {
+                    "QueryString": false
+                  },
+                  "TargetOriginId": "S3Origin",
+                  "ViewerProtocolPolicy": "redirect-to-https",
+                  "AllowedMethods": [
+                    "GET",
+                    "HEAD",
+                    "OPTIONS",
+                    "PUT",
+                    "POST",
+                    "PATCH",
+                    "DELETE"
+                  ]
+                },
+                "ViewerCertificate": {
+                  "CloudFrontDefaultCertificate": true
+                }
+              }
+            }
+          }
+        },
+        "Outputs": {}
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "nodejs18.x",
+      "region": "us-east-1",
+      "stage": "dev",
+      "versionFunctions": true,
+      "compiledCloudFormationTemplate": {
+        "AWSTemplateFormatVersion": "2010-09-09",
+        "Description": "The AWS CloudFormation template for this Serverless application",
+        "Resources": {
+          "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+              "BucketName": "reactapp-developer-bucket-1234",
+              "PublicAccessBlockConfiguration": {
+                "BlockPublicAcls": false,
+                "BlockPublicPolicy": false,
+                "IgnorePublicAcls": false,
+                "RestrictPublicBuckets": false
+              },
+              "WebsiteConfiguration": {
+                "IndexDocument": "index.html",
+                "ErrorDocument": "index.html"
+              }
+            }
+          },
+          "s3BucketPolicy": {
+            "Type": "AWS::S3::BucketPolicy",
+            "Properties": {
+              "Bucket": {
+                "Ref": "Bucket"
+              },
+              "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": "*",
+                    "Action": [
+                      "s3:GetObject"
+                    ],
+                    "Resource": {
+                      "Fn::Sub": "arn:aws:s3:::reactapp-developer-bucket-1234/*"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "CloudFrontDistribution": {
+            "Type": "AWS::CloudFront::Distribution",
+            "Properties": {
+              "DistributionConfig": {
+                "Origins": [
+                  {
+                    "Id": "S3Origin",
+                    "DomainName": "reactapp-developer-bucket-1234.s3-website-us-east-1.amazonaws.com",
+                    "CustomOriginConfig": {
+                      "HTTPPort": 80,
+                      "HTTPSPort": 443,
+                      "OriginProtocolPolicy": "http-only"
+                    }
+                  }
+                ],
+                "Enabled": true,
+                "DefaultRootObject": "index.html",
+                "CustomErrorResponses": [
+                  {
+                    "ErrorCode": 404,
+                    "ResponsePagePath": "/index.html",
+                    "ResponseCode": 200
+                  }
+                ],
+                "DefaultCacheBehavior": {
+                  "ForwardedValues": {
+                    "QueryString": false
+                  },
+                  "TargetOriginId": "S3Origin",
+                  "ViewerProtocolPolicy": "redirect-to-https",
+                  "AllowedMethods": [
+                    "GET",
+                    "HEAD",
+                    "OPTIONS",
+                    "PUT",
+                    "POST",
+                    "PATCH",
+                    "DELETE"
+                  ]
+                },
+                "ViewerCertificate": {
+                  "CloudFrontDefaultCertificate": true
+                }
+              }
+            }
+          }
+        },
+        "Outputs": {
+          "ServerlessDeploymentBucketName": {
+            "Value": "serverless-framework-deployments-us-east-1-aa057a7c-011b",
+            "Export": {
+              "Name": "sls-reactapp-dev-ServerlessDeploymentBucketName"
+            }
+          }
+        }
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: reactapp\n\nprovider:\n  name: aws\n  runtime: nodejs18.x\n  region: us-east-1\n\nplugins:\n  - serverless-s3-sync\n\ncustom:\n  bucketName: ${self:service}-developer-bucket-1234\n  s3Sync:\n    - bucketName: ${self:custom.bucketName}\n      localDir: ./dist\n\nresources:\n  Resources:\n    Bucket:\n      Type: AWS::S3::Bucket\n      Properties:\n        BucketName: ${self:custom.bucketName}\n        PublicAccessBlockConfiguration:\n          BlockPublicAcls: false\n          BlockPublicPolicy: false\n          IgnorePublicAcls: false\n          RestrictPublicBuckets: false\n        WebsiteConfiguration:\n          IndexDocument: index.html\n          ErrorDocument: index.html\n    s3BucketPolicy:\n      Type: AWS::S3::BucketPolicy\n      Properties:\n        Bucket: !Ref Bucket\n        PolicyDocument:\n          Version: \"2012-10-17\"\n          Statement:\n            - Effect: Allow\n              Principal: \"*\"\n              Action:\n                - s3:GetObject\n              Resource: !Sub \"arn:aws:s3:::${self:custom.bucketName}/*\"\n    CloudFrontDistribution:\n      Type: AWS::CloudFront::Distribution\n      Properties:\n        DistributionConfig:\n          Origins:\n            - Id: S3Origin\n              DomainName: ${self:custom.bucketName}.s3-website-us-east-1.amazonaws.com\n              CustomOriginConfig:\n                HTTPPort: 80\n                HTTPSPort: 443\n                OriginProtocolPolicy: http-only\n          Enabled: true\n          DefaultRootObject: index.html\n          CustomErrorResponses:\n            - ErrorCode: 404\n              ResponsePagePath: /index.html\n              ResponseCode: 200\n          DefaultCacheBehavior:\n            ForwardedValues:\n              QueryString: false\n            TargetOriginId: S3Origin\n            ViewerProtocolPolicy: redirect-to-https\n            AllowedMethods:\n              - GET\n              - HEAD\n              - OPTIONS\n              - PUT\n              - POST\n              - PATCH\n              - DELETE\n          ViewerCertificate:\n            CloudFrontDefaultCertificate: true\n",
+    "command": [
+      "deploy"
+    ],
+    "options": {},
+    "orgId": "3cf893ae-2abb-4cba-8bb9-1bd4f5c11495",
+    "orgName": "nabeel11",
+    "userId": "Hs9kJtxJzMsDFBzb0M",
+    "userName": "nabeel11",
+    "serviceProviderAwsAccountId": "539825460331",
+    "serviceProviderAwsCfStackName": "reactapp-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:us-east-1:539825460331:stack/reactapp-dev/c2755cd0-745c-11f0-a8ee-0afffc2f100b",
+    "serviceProviderAwsCfStackCreated": "2025-08-08T13:36:59.785Z",
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": "CREATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-us-east-1-aa057a7c-011b",
+        "ExportName": "sls-reactapp-dev-ServerlessDeploymentBucketName"
+      }
+    ],
+    "compiledCloudFormationTemplate": {
+      "AWSTemplateFormatVersion": "2010-09-09",
+      "Description": "The AWS CloudFormation template for this Serverless application",
+      "Resources": {
+        "Bucket": {
+          "Type": "AWS::S3::Bucket",
+          "Properties": {
+            "BucketName": "reactapp-developer-bucket-1234",
+            "PublicAccessBlockConfiguration": {
+              "BlockPublicAcls": false,
+              "BlockPublicPolicy": false,
+              "IgnorePublicAcls": false,
+              "RestrictPublicBuckets": false
+            },
+            "WebsiteConfiguration": {
+              "IndexDocument": "index.html",
+              "ErrorDocument": "index.html"
+            }
+          }
+        },
+        "s3BucketPolicy": {
+          "Type": "AWS::S3::BucketPolicy",
+          "Properties": {
+            "Bucket": {
+              "Ref": "Bucket"
+            },
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": "*",
+                  "Action": [
+                    "s3:GetObject"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:s3:::reactapp-developer-bucket-1234/*"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "CloudFrontDistribution": {
+          "Type": "AWS::CloudFront::Distribution",
+          "Properties": {
+            "DistributionConfig": {
+              "Origins": [
+                {
+                  "Id": "S3Origin",
+                  "DomainName": "reactapp-developer-bucket-1234.s3-website-us-east-1.amazonaws.com",
+                  "CustomOriginConfig": {
+                    "HTTPPort": 80,
+                    "HTTPSPort": 443,
+                    "OriginProtocolPolicy": "http-only"
+                  }
+                }
+              ],
+              "Enabled": true,
+              "DefaultRootObject": "index.html",
+              "CustomErrorResponses": [
+                {
+                  "ErrorCode": 404,
+                  "ResponsePagePath": "/index.html",
+                  "ResponseCode": 200
+                }
+              ],
+              "DefaultCacheBehavior": {
+                "ForwardedValues": {
+                  "QueryString": false
+                },
+                "TargetOriginId": "S3Origin",
+                "ViewerProtocolPolicy": "redirect-to-https",
+                "AllowedMethods": [
+                  "GET",
+                  "HEAD",
+                  "OPTIONS",
+                  "PUT",
+                  "POST",
+                  "PATCH",
+                  "DELETE"
+                ]
+              },
+              "ViewerCertificate": {
+                "CloudFrontDefaultCertificate": true
+              }
+            }
+          }
+        }
+      },
+      "Outputs": {
+        "ServerlessDeploymentBucketName": {
+          "Value": "serverless-framework-deployments-us-east-1-aa057a7c-011b",
+          "Export": {
+            "Name": "sls-reactapp-dev-ServerlessDeploymentBucketName"
+          }
+        }
+      }
+    }
+  }
+}
